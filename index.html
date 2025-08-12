@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurona | Innovation for Future</title>
+    <meta name="description" content="Soluciones tecnológicas avanzadas para startups y empresas. Desarrollo de apps, IA, machine learning, blockchain y más.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/favicon_transparent.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/favicon_transparent.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/favicon_transparent.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/favicon_transparent.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/favicon_transparent.ico">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTYgMkM4LjI2ODQgMiAyIDguMjY4NCAyIDE2QzIgMjMuNzMxNiA4LjI2ODQgMzAgMTYgMzBDMjMuNzMxNiAzMCAzMCAyMy43MzE2IDMwIDE2QzMwIDguMjY4NCAyMy43MzE2IDIgMTYgMloiIHN0cm9rZT0iIzRDQjVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNOCAxNkgyNE04IDE2QzggMTIgMTAgOCAxNiA4QzIyIDggMjQgMTIgMjQgMTZNOCAxNkM4IDIwIDEwIDI0IDE2IDI0QzIyIDI0IDI0IDIwIDI0IDE2IiBzdHJva2U9IiM0Q0I1RkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" />
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Estilos principales -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* Estilos para el header transparente y el logo */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            background-color: rgba(15, 23, 42, 0);
+            backdrop-filter: blur(0px);
+        }
+
+        header.scrolled {
+            background-color: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled .logo-image {
+            height: 35px;
+        }
+
+        /* Ajuste para el contenido principal */
+        main {
+            padding-top: 80px;
+        }
+        
+        /* Estilos para el robot y efectos visuales */
+        .robot-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Círculos pulsantes */
+        .pulse-circles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .pulse-circle {
+            position: absolute;
+            border: 1px solid rgba(76, 181, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .circle-1 {
+            width: 360px;
+            height: 360px;
+            animation: pulse-animation 3s infinite;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            animation: pulse-animation 3s infinite 1s;
+        }
+
+        .circle-3 {
+            width: 240px;
+            height: 240px;
+            animation: pulse-animation 3s infinite 2s;
+        }
+
+        @keyframes pulse-animation {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.2;
+            }
+        }
+
+        /* Pantalla holográfica */
+        .holographic-screen {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 200px;
+            perspective: 1000px;
+            z-index: 1;
+        }
+
+        .screen-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid #4CB5FF;
+            border-radius: 10px;
+            padding: 20px;
+            transform-style: preserve-3d;
+            animation: float-screen 5s ease-in-out infinite;
+        }
+
+        .code-lines {
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: #4CB5FF;
+            line-height: 1.5;
+        }
+
+        .code-line {
+            opacity: 0;
+            animation: type-line 0.5s forwards;
+        }
+
+        .code-line:nth-child(1) { animation-delay: 0.5s; }
+        .code-line:nth-child(2) { animation-delay: 1s; }
+        .code-line:nth-child(3) { animation-delay: 1.5s; }
+        .code-line:nth-child(4) { animation-delay: 2s; }
+
+        .cursor {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 8px;
+            height: 16px;
+            background-color: #4CB5FF;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes float-screen {
+            0%, 100% {
+                transform: translateY(0) rotateX(5deg);
+            }
+            50% {
+                transform: translateY(-10px) rotateX(5deg);
+            }
+        }
+
+        @keyframes type-line {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Robot y efectos */
+        .robot-image-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .robot-image {
+            height: 320px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px rgba(76, 181, 255, 0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .robot-effects {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .energy-base {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 20px;
+            background: radial-gradient(ellipse, rgba(76, 181, 255, 0.4) 0%, rgba(76, 181, 255, 0) 70%);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+                width: 180px;
+                height: 20px;
+            }
+            50% {
+                opacity: 0.5;
+                width: 200px;
+                height: 25px;
+            }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: #4CB5FF;
+            border-radius: 50%;
+            width: 4px;
+            height: 4px;
+            opacity: 0.8;
+            animation: float-particle 12s ease-in-out infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            25% {
+                transform: translate(10px, -10px);
+            }
+            50% {
+                transform: translate(0, -15px);
+            }
+            75% {
+                transform: translate(-10px, -5px);
+            }
+        }
+
+        .data-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .data-line {
+            position: absolute;
+            background: linear-gradient(to bottom, rgba(76, 181, 255, 0), rgba(76, 181, 255, 0.6), rgba(76, 181, 255, 0));
+            width: 1px;
+            height: 60px;
+            animation: data-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes data-pulse {
+            0%, 100% {
+                opacity: 0.2;
+                height: 60px;
+            }
+            50% {
+                opacity: 0.6;
+                height: 80px;
+            }
+        }
+
+        /* Estilos responsivos */
+        @media (max-width: 768px) {
+            .logo-image {
+                height: 32px;
+            }
+            
+            header.scrolled .logo-image {
+                height: 28px;
+            }
+            
+            .robot-container {
+                height: 400px;
+            }
+            
+            .robot-image {
+                height: 260px;
+            }
+            
+            .holographic-screen {
+                width: 220px;
+                height: 160px;
+                top: 15%;
+            }
+            
+            .pulse-circle.circle-1 { width: 280px; height: 280px; }
+            .pulse-circle.circle-2 { width: 240px; height: 240px; }
+            .pulse-circle.circle-3 { width: 200px; height: 200px; }
+            
+            .code-lines {
+                font-size: 10px;
+            }
+            
+            .energy-base {
+                width: 140px;
+                bottom: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .robot-container {
+                height: 350px;
+            }
+            
+            .robot-image {
+                height: 220px;
+            }
+            
+            .holographic-screen {
+                width: 180px;
+                height: 140px;
+                top: 10%;
+            }
+            
+            .pulse-circle.circle-1 { width: 240px; height: 240px; }
+            .pulse-circle.circle-2 { width: 200px; height: 200px; }
+            .pulse-circle.circle-3 { width: 160px; height: 160px; }
+            
+            .code-lines {
+                font-size: 8px;
+            }
+            
+            .energy-base {
+                width: 120px;
+                bottom: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="gradient-bg"></div>
+    
+    <!-- ======= Header ======= -->
+    <header id="main-header" class="header fixed-top">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo texto en color blanco -->
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo-text">
+                            <span class="brand-name">NEURONA</span>
+                            <span class="brand-tagline">Innovation for Future</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Navegación principal -->
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="#servicios" data-i18n="menu.services">Servicios</a></li>
+                        <li><a href="#proyectos" data-i18n="menu.projects">Proyectos</a></li>
+                        <li><a href="#clientes" data-i18n="menu.clients">Clientes</a></li>
+                        <li><a href="#nosotros" data-i18n="menu.about">Nosotros</a></li>
+                        <li><a href="#contacto" data-i18n="menu.contact">Contacto</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Selector de idioma mejorado -->
+                <div class="language-selector">
+                    <button id="language-toggle" class="language-toggle">
+                        <span class="current-lang">ES</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </button>
+                    <div id="language-dropdown" class="language-dropdown">
+                        <button class="lang-option active" data-lang="es">Español</button>
+                        <button class="lang-option" data-lang="en">English</button>
+                    </div>
+                </div>
+
+                <!-- Botón de menú móvil -->
+                <button id="menu-toggle" class="menu-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- End Header -->
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu" class="mobile-menu">
+        <nav class="mobile-nav">
+            <!-- Botón de cierre del menú móvil -->
+            <button id="close-mobile-menu" class="close-mobile-menu">
+                <span class="close-icon">×</span>
+            </button>
+            
+            <ul>
+                <li><a href="#servicios" data-i18n="menu.services">Servicios</a></li>
+                <li><a href="#proyectos" data-i18n="menu.projects">Proyectos</a></li>
+                <li><a href="#clientes" data-i18n="menu.clients">Clientes</a></li>
+                <li><a href="#nosotros" data-i18n="menu.about">Nosotros</a></li>
+                <li><a href="#contacto" data-i18n="menu.contact">Contacto</a></li>
+            </ul>
+            
+            <!-- Selector de idioma en el menú móvil -->
+            <div class="mobile-language-selector">
+                <div class="mobile-lang-options">
+                    <button class="mobile-lang-option active" data-lang="es">Español</button>
+                    <button class="mobile-lang-option" data-lang="en">English</button>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1><span data-i18n="hero.title1">Soluciones Tecnológicas</span> <span class="gradient-text" data-i18n="hero.title2">Inteligentes</span></h1>
+                    <p data-i18n="hero.description">Transformamos ideas en soluciones tecnológicas de vanguardia. Desarrollo de software, inteligencia artificial y blockchain para impulsar tu negocio.</p>
+                    <div class="hero-buttons">
+                        <button class="btn primary" id="open-chat" data-i18n="hero.cta1">Hablar con un experto</button>
+                        <button class="btn secondary" id="ver-servicios" data-i18n="hero.cta2">Ver servicios</button>
+                    </div>
+                    
+                    <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // Configuración del botón para abrir el chat de Neurona
+                        const openChatBtn = document.getElementById('open-chat');
+                        if (openChatBtn) {
+                            openChatBtn.addEventListener('click', function() {
+                                // Verificar si existe el widget de chat de Neurona
+                                if (typeof window.NeuronaChatWidget !== 'undefined') {
+                                    // Abrir el chat usando la API del widget
+                                    window.NeuronaChatWidget.open();
+                                } else if (typeof window.Intercom !== 'undefined') {
+                                    // Alternativa: Si usa Intercom como sistema de chat
+                                    window.Intercom('show');
+                                } else if (typeof window.tidioChatApi !== 'undefined') {
+                                    // Alternativa: Si usa Tidio Chat
+                                    window.tidioChatApi.open();
+                                } else if (typeof window.drift !== 'undefined') {
+                                    // Alternativa: Si usa Drift
+                                    window.drift.api.openChat();
+                                } else {
+                                    // Fallback: Si no se detecta ningún chat, redirigir a página de contacto
+                                    console.log('Chat widget no detectado, redirigiendo a contacto');
+                                    
+                                    // Opción 1: Scroll a la sección de contacto
+                                    const contactoSection = document.getElementById('contacto');
+                                    if (contactoSection) {
+                                        contactoSection.scrollIntoView({ behavior: 'smooth' });
+                                    } else {
+                                        // Opción 2: Redirigir a página de contacto
+                                        window.location.href = 'contacto.html';
+                                    }
+                                }
+                                
+                                // Registrar evento de analítica
+                                if (typeof gtag === 'function') {
+                                    gtag('event', 'open_chat', {
+                                        'event_category': 'Engagement',
+                                        'event_label': 'Hero Button'
+                                    });
+                                }
+                            });
+                        }
+                        
+                        // Configuración del botón para navegar a la sección de servicios
+                        const verServiciosBtn = document.getElementById('ver-servicios');
+                        if (verServiciosBtn) {
+                            verServiciosBtn.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                
+                                // Buscar la sección de servicios
+                                const serviciosSection = document.getElementById('servicios');
+                                
+                                if (serviciosSection) {
+                                    // Calcular posición para scroll suave
+                                    const headerHeight = document.querySelector('header').offsetHeight;
+                                    const serviciosPosition = serviciosSection.getBoundingClientRect().top + window.pageYOffset;
+                                    
+                                    // Scroll suave con compensación del header fijo
+                                    window.scrollTo({
+                                        top: serviciosPosition - headerHeight - 20, // 20px extra de margen
+                                        behavior: 'smooth'
+                                    });
+                                    
+                                    // Añadir efecto de highlight temporal a la sección
+                                    // serviciosSection.classList.add('highlight-section');
+                                    // setTimeout(() => {
+                                    //     serviciosSection.classList.remove('highlight-section');
+                                    // }, 1500);
+                                } else {
+                                    // Si no existe la sección en esta página, redirigir
+                                    console.log('Sección de servicios no encontrada, redirigiendo');
+                                    window.location.href = 'servicios.html';
+                                }
+                                
+                                // Registrar evento de analítica
+                                if (typeof gtag === 'function') {
+                                    gtag('event', 'view_services', {
+                                        'event_category': 'Navigation',
+                                        'event_label': 'Hero Button'
+                                    });
+                                }
+                            });
+                        }
+                    });
+                    </script>
+                    
+                    <style>
+                    /* Estilo para el efecto de highlight temporal */
+                    @keyframes highlight {
+                        0% { background-color: rgba(76, 181, 255, 0); }
+                        50% { background-color: rgba(76, 181, 255, 0.1); }
+                        100% { background-color: rgba(76, 181, 255, 0); }
+                    }
+                    
+                    .highlight-section {
+                        animation: highlight 1.5s ease-in-out;
+                    }
+                    </style>
+                </div>
+                <div class="hero-image">
+                    <div class="robot-container">
+                        <!-- Círculos pulsantes -->
+                        <div class="pulse-circles">
+                            <div class="pulse-circle circle-1"></div>
+                            <div class="pulse-circle circle-2"></div>
+                            <div class="pulse-circle circle-3"></div>
+                        </div>
+                        
+                        <!-- Pantalla holográfica -->
+                        <div class="holographic-screen">
+                            <div class="screen-content">
+                                <div class="code-lines">
+                                    <div class="code-line">import tensorflow as tf</div>
+                                    <div class="code-line">class NeuralModel:</div>
+                                    <div class="code-line">    def predict(self, x):</div>
+                                    <div class="code-line">        return self.model(x)</div>
+                                </div>
+                                <div class="cursor"></div>
+                            </div>
+                        </div>
+                        
+                            
+                            <!-- Efectos existentes -->
+                            <div class="robot-effects">
+                                <div class="energy-base"></div>
+                                <div class="particles"></div>
+                                <div class="data-lines"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Aquí continúa el resto de secciones de la página -->
+        
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Efecto de header al hacer scroll
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Botones de la sección hero
+        const openChatBtn = document.getElementById('open-chat');
+        const verServiciosBtn = document.getElementById('ver-servicios');
+        
+        if (openChatBtn) {
+            openChatBtn.addEventListener('click', function() {
+                // Lógica para abrir el chat
+                console.log('Abrir chat');
+            });
+        }
+        
+        if (verServiciosBtn) {
+            verServiciosBtn.addEventListener('click', function() {
+                const serviciosSection = document.getElementById('servicios');
+                if (serviciosSection) {
+                    serviciosSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+        
+        // Generar partículas para el robot
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            if (!particlesContainer) return;
+            
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 3 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.opacity = Math.random() * 0.5 + 0.3;
+                particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                particle.style.animationDelay = (Math.random() * 5) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Generar líneas de datos
+        function createDataLines() {
+            const dataLinesContainer = document.querySelector('.data-lines');
+            if (!dataLinesContainer) return;
+            
+            for (let i = 0; i < 5; i++) {
+                const dataLine = document.createElement('div');
+                dataLine.className = 'data-line';
+                dataLine.style.left = (40 + Math.random() * 20) + '%';
+                dataLine.style.top = (20 + Math.random() * 40) + '%';
+                dataLine.style.height = (40 + Math.random() * 40) + 'px';
+                dataLine.style.animationDuration = (1 + Math.random() * 2) + 's';
+                dataLine.style.animationDelay = (Math.random() * 2) + 's';
+                dataLinesContainer.appendChild(dataLine);
+            }
+        }
+        
+        // Inicializar efectos visuales
+        createParticles();
+        createDataLines();
+    });
+    </script>
+</body>
+</html>
+
+<!-- ======= Servicios Section ======= -->
+<section class="servicios">
+    <div id="servicios" class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <h2><span data-i18n="services.title1">Nuestros</span> <span class="gradient-text" data-i18n="services.title2">Servicios</span></h2>
+            </h2>
+            <p class="section-description0" data-i18n="services.description0">
+                Ofrecemos soluciones tecnológicas avanzadas para impulsar la transformación digital de tu empresa
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Servicio 1 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 7L12 3L4 7M20 7L12 11M20 7V17L12 21M12 11L4 7M12 11V21M4 7V17L12 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="services.service1.title">Desarrollo de Software</h3>
+                <p data-i18n="services.service1.description">Creamos aplicaciones personalizadas que se adaptan perfectamente a las necesidades específicas de tu negocio.</p>
+                <a href="#chat" class="service-chat-btn" data-service="software-development">
+                    <span class="chat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </span>
+                    <span data-i18n="services.chatButton">Consultar sobre este servicio</span>
+                </a>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19.4 15C19.2669 15.3016 19.2272 15.6362 19.286 15.9606C19.3448 16.285 19.4995 16.5843 19.73 16.82L19.79 16.88C19.976 17.0657 20.1235 17.2863 20.2241 17.5291C20.3248 17.7719 20.3766 18.0322 20.3766 18.295C20.3766 18.5578 20.3248 18.8181 20.2241 19.0609C20.1235 19.3037 19.976 19.5243 19.79 19.71C19.6043 19.896 19.3837 20.0435 19.1409 20.1441C18.8981 20.2448 18.6378 20.2966 18.375 20.2966C18.1122 20.2966 17.8519 20.2448 17.6091 20.1441C17.3663 20.0435 17.1457 19.896 16.96 19.71L16.9 19.65C16.6643 19.4195 16.365 19.2648 16.0406 19.206C15.7162 19.1472 15.3816 19.1869 15.08 19.32C14.7842 19.4468 14.532 19.6572 14.3543 19.9255C14.1766 20.1938 14.0813 20.5082 14.08 20.83V21C14.08 21.5304 13.8693 22.0391 13.4942 22.4142C13.1191 22.7893 12.6104 23 12.08 23C11.5496 23 11.0409 22.7893 10.6658 22.4142C10.2907 22.0391 10.08 21.5304 10.08 21V20.91C10.0723 20.579 9.96512 20.258 9.77251 19.9887C9.5799 19.7194 9.31074 19.5143 9 19.4C8.69838 19.2669 8.36381 19.2272 8.03941 19.286C7.71502 19.3448 7.41568 19.4995 7.18 19.73L7.12 19.79C6.93425 19.976 6.71368 20.1235 6.47088 20.2241C6.22808 20.3248 5.96783 20.3766 5.705 20.3766C5.44217 20.3766 5.18192 20.3248 4.93912 20.2241C4.69632 20.1235 4.47575 19.976 4.29 19.79C4.10405 19.6043 3.95653 19.3837 3.85588 19.1409C3.75523 18.8981 3.70343 18.6378 3.70343 18.375C3.70343 18.1122 3.75523 17.8519 3.85588 17.6091C3.95653 17.3663 4.10405 17.1457 4.29 16.96L4.35 16.9C4.58054 16.6643 4.73519 16.365 4.794 16.0406C4.85282 15.7162 4.81312 15.3816 4.68 15.08C4.55324 14.7842 4.34276 14.532 4.07447 14.3543C3.80618 14.1766 3.49179 14.0813 3.17 14.08H3C2.46957 14.08 1.96086 13.8693 1.58579 13.4942C1.21071 13.1191 1 12.6104 1 12.08C1 11.5496 1.21071 11.0409 1.58579 10.6658C1.96086 10.2907 2.46957 10.08 3 10.08H3.09C3.42099 10.0723 3.742 9.96512 4.0113 9.77251C4.28059 9.5799 4.48572 9.31074 4.6 9C4.73312 8.69838 4.77282 8.36381 4.714 8.03941C4.65519 7.71502 4.50054 7.41568 4.27 7.18L4.21 7.12C4.02405 6.93425 3.87653 6.71368 3.77588 6.47088C3.67523 6.22808 3.62343 5.96783 3.62343 5.705C3.62343 5.44217 3.67523 5.18192 3.77588 4.93912C3.87653 4.69632 4.02405 4.47575 4.21 4.29C4.39575 4.10405 4.61632 3.95653 4.85912 3.85588C5.10192 3.75523 5.36217 3.70343 5.625 3.70343C5.88783 3.70343 6.14808 3.75523 6.39088 3.85588C6.63368 3.95653 6.85425 4.10405 7.04 4.29L7.1 4.35C7.33568 4.58054 7.63502 4.73519 7.95941 4.794C8.28381 4.85282 8.61838 4.81312 8.92 4.68H9C9.29577 4.55324 9.54802 4.34276 9.72569 4.07447C9.90337 3.80618 9.99872 3.49179 10 3.17V3C10 2.46957 10.2107 1.96086 10.5858 1.58579C10.9609 1.21071 11.4696 1 12 1C12.5304 1 13.0391 1.21071 13.4142 1.58579C13.7893 1.96086 14 2.46957 14 3V3.09C14.0013 3.41179 14.0966 3.72618 14.2743 3.99447C14.452 4.26276 14.7042 4.47324 15 4.6C15.3016 4.73312 15.6362 4.77282 15.9606 4.714C16.285 4.65519 16.5843 4.50054 16.82 4.27L16.88 4.21C17.0657 4.02405 17.2863 3.87653 17.5291 3.77588C17.7719 3.67523 18.0322 3.62343 18.295 3.62343C18.5578 3.62343 18.8181 3.67523 19.0609 3.77588C19.3037 3.87653 19.5243 4.02405 19.71 4.21C19.896 4.39575 20.0435 4.61632 20.1441 4.85912C20.2448 5.10192 20.2966 5.36217 20.2966 5.625C20.2966 5.88783 20.2448 6.14808 20.1441 6.39088C20.0435 6.63368 19.896 6.85425 19.71 7.04L19.65 7.1C19.4195 7.33568 19.2648 7.63502 19.206 7.95941C19.1472 8.28381 19.1869 8.61838 19.32 8.92V9C19.4468 9.29577 19.6572 9.54802 19.9255 9.72569C20.1938 9.90337 20.5082 9.99872 20.83 10H21C21.5304 10 22.0391 10.2107 22.4142 10.5858C22.7893 10.9609 23 11.4696 23 12C23 12.5304 22.7893 13.0391 22.4142 13.4142C22.0391 13.7893 21.5304 14 21 14H20.91C20.5882 14.0013 20.2738 14.0966 20.0055 14.2743C19.7372 14.452 19.5268 14.7042 19.4 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="services.service2.title">Consultoría Estrategica</h3>
+                <p data-i18n="services.service2.description">Asesoramos en la implementación de soluciones tecnológicas que optimizan procesos y aumentan la productividad.</p>
+                <a href="#chat" class="service-chat-btn" data-service="tech-consulting">
+                    <span class="chat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </span>
+                    <span data-i18n="services.chatButton">Consultar sobre este servicio</span>
+                </a>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="services.service3.title">Inteligencia Artificial</h3>
+                <p data-i18n="services.service3.description">Implementamos soluciones basadas en IA para automatizar procesos y obtener insights valiosos de tus datos.</p>
+                <a href="#chat" class="service-chat-btn" data-service="artificial-intelligence">
+                    <span class="chat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </span>
+                    <span data-i18n="services.chatButton">Consultar sobre este servicio</span>
+                </a>
+            </div>
+
+            <!-- Servicio 5 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="services.service5.title">Transformación Digital</h3>
+                <p data-i18n="services.service5.description">Guiamos a tu empresa en el proceso de adopción de tecnologías digitales para mejorar su competitividad.</p>
+                <a href="#chat" class="service-chat-btn" data-service="digital-transformation">
+                    <span class="chat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </span>
+                    <span data-i18n="services.chatButton">Consultar sobre este servicio</span>
+                </a>
+            </div>
+
+            <!-- Servicio 6 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="services.service6.title">Análisis de Datos</h3>
+                <p data-i18n="services.service6.description">Convertimos tus datos en información accionable para tomar decisiones estratégicas basadas en evidencia.</p>
+                <a href="#chat" class="service-chat-btn" data-service="data-analytics">
+                    <span class="chat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </span>
+                    <span data-i18n="services.chatButton">Consultar sobre este servicio</span>
+                </a>
+            </div>
+            <!-- Servicio 7 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 7L12 3L4 7M20 7L12 11M20 7V17L12 21M12 11L4 7M12 11V21M4 7V17L12 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="services.service7.title">Desarrollo de Productos Digitales</h3>
+                <p data-i18n="services.service7.description">Creamos Productos Digitales Inteligentes que se adaptan a las necesidades específicas de tu negocio.</p>
+                <a href="#chat" class="service-chat-btn" data-service="software-development">
+                    <span class="chat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </span>
+                    <span data-i18n="services.chatButton">Consultar sobre este servicio</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Nueva sección de Proyectos -->
+<section class="projects">
+    <div id="proyectos" class="container">
+        <h2><span data-i18n="projects.title1">Nuestros</span> <span class="gradient-text" data-i18n="projects.title2">Proyectos</span></h2>
+        <p class="section-description" data-i18n="projects.description">Conoce algunos de los proyectos más destacados que hemos desarrollado para nuestros clientes.</p>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image" style="background-image: url('https://s3.us-east-1.amazonaws.com/neurona-global.com/img/WhatsApp+Image+2025-04-11+at+15.29.42.jpeg')"></div>
+                <div class="project-content">
+                    <span class="project-category" data-i18n="projects.project1.category">IA & Machine Learning</span>
+                    <h3 data-i18n="projects.project1.title">HOWE App</h3>
+                    <p data-i18n="projects.project1.description">Entorno de aprendizaje virtual para niños, integrado con IA, para identificar emociones y detectar patrones de comportamientos conectandolos con especialistas de salud mental.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Typescript</span>
+                        <span class="tag">React</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image" style="background-image: url('https://s3.us-east-1.amazonaws.com/neurona-global.com/img/VITA+(1)+BLANCO.png')"></div>
+                <div class="project-content">
+                    <span class="project-category" data-i18n="projects.project2.category">Metaverse</span>
+                    <h3 data-i18n="projects.project2.title">VITA by Visionverse</h3>
+                    <p data-i18n="projects.project2.description">Red social y marketplace seguro, para emprendedores, influencers y empresarios con KYC y KYB.</p>
+                    <div class="project-tags">
+                        <span class="tag">Unreal Engine</span>
+                        <span class="tag">ReactJS</span>
+                        <span class="tag">ExpressJS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image keppler-logo" style="background-image: url('https://s3.us-east-1.amazonaws.com/neurona-global.com/img/ChatGPT+Image+11+abr+2025%2C+03_22_46+p.m..png')"></div>
+                <div class="project-content">
+                    <span class="project-category" data-i18n="projects.project3.category">Orbital Debris</span>
+                    <h3 data-i18n="projects.project3.title">KEPPLER Satellite Tracker</h3>
+                    <p data-i18n="projects.project3.description">Aplicacion que detecta basura espacial en la orbita baja de la tierra por medio de computer vision.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">React</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image" style="background-image: url('https://s3.us-east-1.amazonaws.com/neurona-global.com/img/valeria-ico.png')"></div>
+                <div class="project-content">
+                    <span class="project-category" data-i18n="projects.project04.category">Health</span>
+                    <h3 data-i18n="projects.project04.title">ValerIA</h3>
+                    <p data-i18n="projects.project04.description">Aplicación que elabora fórmulas de elementos orgánicos con IA para laboratorios.</p>
+                    <div class="project-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">NodeJS</span>
+                        <span class="tag">Python</span>
+                    </div>
+                </div>
+            </div>
+</section>
+                
+
+<!-- ======= Clientes Section ======= -->
+<section  class="clients">
+    <div id="clientes" class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span  data-i18n="clients.title">Ellos confiaron</span> <span class="gradient-text" data-i18n="clients.title3">en Neurona</span></h2>
+            </h2>
+            <p class="section-description" data-i18n="clients.description">
+                Empresas líderes que confiaron en nuestras soluciones tecnológicas para impulsar su transformación digital.
+            </p>
+        </div>
+    </div>
+    
+    <div class="clients-marquee-container">
+        <div class="clients-marquee">
+            <!-- Logos individuales para móvil y web -->
+            <div class="client-logo">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/coopeuch.png" alt="Coopeuch" loading="lazy">
+                <span data-i18n="clients.client10">Coopeuch</span>
+            </div>
+            <div class="client-logo">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/xerox.jpeg" alt="Xerox" loading="lazy">
+                <span data-i18n="clients.client20">Xerox</span>
+            </div>
+            <div class="client-logo">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/liberty.png" alt="Liberty Seguros" loading="lazy">
+                <span data-i18n="clients.client30">Liberty Seguros</span>
+            </div>
+            <div class="client-logo">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/Laboratorio-Davis.png" alt="Laboratorio Davis" loading="lazy">
+                <span data-i18n="clients.client40">Laboratorio Davis</span>
+            </div>
+            <div class="client-logo">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/capitaria.jpg" alt="Capitaria" loading="lazy">
+                <span data-i18n="clients.client50">Capitaria</span>
+            </div>
+            <div class="client-logo">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/sura.jpg" alt="Sura Seguros" loading="lazy">
+                <span data-i18n="clients.client60">Sura Seguros</span>
+            </div>
+            
+            <!-- Duplicado para continuidad en web (solo visible en web) -->
+            <div class="client-logo web-only">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/coopeuch.png" alt="Coopeuch" loading="lazy">
+                <span data-i18n="clients.client10">Coopeuch</span>
+            </div>
+            <div class="client-logo web-only">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/xerox.jpeg" alt="Xerox" loading="lazy">
+                <span data-i18n="clients.client20">Xerox</span>
+            </div>
+            <div class="client-logo web-only">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/liberty.png" alt="Liberty Seguros" loading="lazy">
+                <span data-i18n="clients.client30">Liberty Seguros</span>
+            </div>
+            <div class="client-logo web-only">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/Laboratorio-Davis.png" alt="Laboratorio Davis" loading="lazy">
+                <span data-i18n="clients.client40">Laboratorio Davis</span>
+            </div>
+            <div class="client-logo web-only">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/capitaria.jpg" alt="Capitaria" loading="lazy">
+                <span data-i18n="clients.client50">Capitaria</span>
+            </div>
+            <div class="client-logo web-only">
+                <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/sura.jpg" alt="Sura Seguros" loading="lazy">
+                <span data-i18n="clients.client60">Sura Seguros</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Testimonios -->
+    <div class="container">
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 11H6C5.46957 11 4.96086 10.7893 4.58579 10.4142C4.21071 10.0391 4 9.53043 4 9V7C4 6.46957 4.21071 5.96086 4.58579 5.58579C4.96086 5.21071 5.46957 5 6 5H8C8.53043 5 9.03914 5.21071 9.41421 5.58579C9.78929 5.96086 10 6.46957 10 7M10 11V19H6M10 11H14M20 11H16C15.4696 11 14.9609 10.7893 14.5858 10.4142C14.2107 10.0391 14 9.53043 14 9V7C14 6.46957 14.2107 5.96086 14.5858 5.58579C14.9609 5.21071 15.4696 5 16 5H18C18.5304 5 19.0391 5.21071 19.4142 5.58579C19.7893 5.96086 20 6.46957 20 7M20 11V19H16M20 11H14" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <p data-i18n="clients.testimonial1.quote">Neurona ha transformado completamente nuestra forma de gestionar datos. Su solución de IA nos ha permitido reducir costos operativos en un 30% y mejorar la precisión de nuestras predicciones.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="20" cy="20" r="20" fill="#0F172A"/>
+                                        <path d="M20 15C22.7614 15 25 12.7614 25 10C25 7.23858 22.7614 5 20 5C17.2386 5 15 7.23858 15 10C15 12.7614 17.2386 15 20 15Z" stroke="#4CB5FF" stroke-width="2"/>
+                                        <path d="M30 30C30 25.5817 25.5228 22 20 22C14.4772 22 10 25.5817 10 30" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="author-info">
+                                    <h4 data-i18n="clients.testimonial1.name">Victor Corvalán</h4>
+                                    <p data-i18n="clients.testimonial1.position">CEO, Visionverse, Dubai, UAE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 11H6C5.46957 11 4.96086 10.7893 4.58579 10.4142C4.21071 10.0391 4 9.53043 4 9V7C4 6.46957 4.21071 5.96086 4.58579 5.58579C4.96086 5.21071 5.46957 5 6 5H8C8.53043 5 9.03914 5.21071 9.41421 5.58579C9.78929 5.96086 10 6.46957 10 7M10 11V19H6M10 11H14M20 11H16C15.4696 11 14.9609 10.7893 14.5858 10.4142C14.2107 10.0391 14 9.53043 14 9V7C14 6.46957 14.2107 5.96086 14.5858 5.58579C14.9609 5.21071 15.4696 5 16 5H18C18.5304 5 19.0391 5.21071 19.4142 5.58579C19.7893 5.96086 20 6.46957 20 7M20 11V19H16M20 11H14" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <p data-i18n="clients.testimonial2.quote">El equipo de Neurona entendió perfectamente nuestras necesidades y desarrolló una solución a medida que superó nuestras expectativas. Su enfoque innovador y atención al detalle marcan la diferencia.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="20" cy="20" r="20" fill="#0F172A"/>
+                                        <path d="M20 15C22.7614 15 25 12.7614 25 10C25 7.23858 22.7614 5 20 5C17.2386 5 15 7.23858 15 10C15 12.7614 17.2386 15 20 15Z" stroke="#4CB5FF" stroke-width="2"/>
+                                        <path d="M30 30C30 25.5817 25.5228 22 20 22C14.4772 22 10 25.5817 10 30" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="author-info">
+                                    <h4 data-i18n="clients.testimonial2.name">Jimena Pettinato</h4>
+                                    <p data-i18n="clients.testimonial2.position">CTO, Howe, CABA, Argentina</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <h2><span data-i18n="about.title1">Sobre</span> <span class="gradient-text" data-i18n="about.title2">Nosotros</span></h2>
+                    <p data-i18n="about.description1">Somos un equipo de ingenieros, diseñadores y estrategas apasionados por la tecnología y la innovación. Con más de 15 años de experiencia, hemos ayudado a empresas de todos los tamaños a transformar sus ideas en soluciones tecnológicas de alto impacto.</p>
+                    <p data-i18n="about.description2">Nuestro enfoque combina conocimiento técnico avanzado con una profunda comprensión de los desafíos empresariales para crear soluciones que generan valor real.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number" data-value="150">100+</span>
+                            <span class="stat-label" data-i18n="about.stats.projects">Proyectos</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-value="50">50+</span>
+                            <span class="stat-label" data-i18n="about.stats.clients">Clientes</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-value="10">15+</span>
+                            <span class="stat-label" data-i18n="about.stats.years">Años de experiencia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                    <div class="tech-item"></div>
+                </div>
+            </div>
+        </section>
+ <!-- ======= Partners Section ======= -->
+<section id="partners" class="partners section-bg">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="highlight" data-i18n="partners.title1">Nuestros</span>
+                <span data-i18n="partners.title2">Partners</span>
+            </h2>
+            <p class="section-description" data-i18n="partners.description">
+                Colaboramos con empresas líderes en tecnología para ofrecer soluciones innovadoras y de alta calidad a nuestros clientes.
+            </p>
+        </div>
+    </div>
+
+    <div class="partners-marquee-container">
+        <div class="partners-marquee">
+            <!-- Primer grupo de partners (se repite para efecto sin fin) -->
+            <div class="partners-marquee-group">
+                <!-- Partner 1: AWS -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/aws-logo.c109d4268a421025be0d3a9b9ac00427.svg" alt="AWS" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>Amazon Web Services</h4>
+                        <p>Servicios de infraestructura en la nube con máxima seguridad y escalabilidad.</p>
+                    </div>
+                </div>
+
+                <!-- Partner 2: CodeGPT -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/codegpt-logo.b091fe317a8a27cd8c5b93472d75f9c5.svg" alt="CodeGPT" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>CodeGPT</h4>
+                        <p>Soluciones avanzadas de inteligencia artificial para desarrollo de software.</p>
+                    </div>
+                </div>
+
+                <!-- Partner 3: Primeur -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/primeur.580db583a106956654941586bc1b8f53.svg" alt="Primeur" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>Primeur</h4>
+                        <p>Especialistas en integración de datos y gestión de flujos de información seguros.</p>
+                    </div>
+                </div>
+
+                <!-- Partner 4: Escala -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/escala.206aefb806d23cfa84bb63193b1041d1.svg" alt="Escala" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>Escala</h4>
+                        <p>Plataforma de crecimiento y escalabilidad para startups y empresas tecnológicas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Segundo grupo de partners (duplicado para efecto sin fin) -->
+            <div class="partners-marquee-group">
+                <!-- Partner 1: AWS -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/aws-logo.c109d4268a421025be0d3a9b9ac00427.svg" alt="AWS" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>Amazon Web Services</h4>
+                        <p>Servicios de infraestructura en la nube con máxima seguridad y escalabilidad.</p>
+                    </div>
+                </div>
+
+                <!-- Partner 2: CodeGPT -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/codegpt-logo.b091fe317a8a27cd8c5b93472d75f9c5.svg" alt="CodeGPT" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>CodeGPT</h4>
+                        <p>Soluciones avanzadas de inteligencia artificial para desarrollo de software.</p>
+                    </div>
+                </div>
+
+                <!-- Partner 3: Primeur -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/primeur.580db583a106956654941586bc1b8f53.svg" alt="Primeur" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>Primeur</h4>
+                        <p>Especialistas en integración de datos y gestión de flujos de información seguros.</p>
+                    </div>
+                </div>
+
+                <!-- Partner 4: Escala -->
+                <div class="partner-item">
+                    <div class="partner-logo">
+                        <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/static/media/escala.206aefb806d23cfa84bb63193b1041d1.svg" alt="Escala" loading="lazy">
+                    </div>
+                    <div class="partner-info">
+                        <h4>Escala</h4>
+                        <p>Plataforma de crecimiento y escalabilidad para startups y empresas tecnológicas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Partners Section -->
+
+
+
+<section  class="contact">
+    <div id="contacto" class="container">
+        <h2><span data-i18n="contact.title1">Contacta con</span> <span class="gradient-text" data-i18n="contact.title2">Nosotros</span></h2>
+        <p class="section-description" data-i18n="contact.description">Estamos aquí para ayudarte. Contáctanos para discutir cómo podemos impulsar tu negocio con nuestras soluciones tecnológicas.</p>
+        
+        <!-- Tarjeta destacada del Agente Inteligente -->
+        <div class="ai-agent-card">
+            <div class="ai-agent-container">
+                <div class="ai-agent-avatar-container">
+                    <div class="ai-agent-avatar" id="ai-avatar">
+                        <!-- El avatar se renderizará aquí -->
+                        <div class="avatar-placeholder">
+                            <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/NeuronIA.png" alt="Asistente IA" class="avatar-image">
+                            <div class="avatar-status active"></div>
+                        </div>
+                    </div>
+                    <div class="ai-agent-status">
+                        <span class="status-indicator"></span>
+                        <span class="status-text" data-i18n="ai.status">En línea, listo para ayudarte</span>
+                    </div>
+                </div>
+                
+                <div class="ai-agent-interaction">
+                    <h3 data-i18n="ai.title">Habla con Christal</h3>
+                    <p data-i18n="ai.description">Consulta sobre nuestros servicios. Puedes escribir o hablar con nuestro asistente virtual con tecnología avanzada de IA.</p>
+                    
+                    <div class="ai-chat-interface">
+                        <div class="ai-chat-messages" id="ai-chat-messages">
+                            <div class="ai-message">
+                                <div class="ai-message-avatar">
+                                    <img src="https://s3.us-east-1.amazonaws.com/neurona-global.com/img/NeuronIA.png" alt="IA">
+                                </div>
+                                <div class="ai-message-content">
+                                    <p data-i18n="ai.greeting">¡Hola! Soy Christal. ¿En qué puedo ayudarte hoy?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-chat-input-container">
+                            <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="Escribe tu pregunta aquí..." data-i18n-placeholder="ai.input.placeholder">
+                            <div class="ai-input-actions">
+                                <button class="ai-voice-button" id="ai-voice-button" title="Hablar con el asistente">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                                    </svg>
+                                </button>
+                                <button class="ai-send-button" id="ai-send-button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-voice-indicator" id="ai-voice-indicator">
+                            <div class="voice-waves">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <p data-i18n="ai.listening">Escuchando...</p>
+                            <button class="ai-voice-stop" id="ai-voice-stop" data-i18n="ai.stop">Detener</button>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-features">
+                        <div class="ai-feature">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 16v-4"></path>
+                                    <path d="M12 8h.01"></path>
+                                </svg>
+                            </div>
+                            <span data-i18n="ai.feature1">Respuestas precisas</span>
+                        </div>
+                        <div class="ai-feature">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <span data-i18n="ai.feature2">Seguro y privado</span>
+                        </div>
+                        <div class="ai-feature">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                                </svg>
+                            </div>
+                            <span data-i18n="ai.feature3">Disponible 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-options">
+            <!-- Tarjeta de Reunión Google Meet -->
+            <div class="contact-card meeting-card">
+                <div class="contact-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 4H5C3.89543 4 3 4.89543 3 6V18C3 19.1046 3.89543 20 5 20H19C20.1046 20 21 19.1046 21 18V6C21 4.89543 20.1046 4 19 4Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 2V6" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 2V6" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 10H21" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 14H8.01" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 14H12.01" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 14H16.01" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="contact.meeting.title">Agenda una reunión</h3>
+                <p data-i18n="contact.meeting.description">Programa una videollamada con nuestro equipo para discutir tus necesidades y encontrar la mejor solución para tu negocio.</p>
+                
+                <div class="meeting-time-info">
+                    <div class="time-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Disponible 9:00 - 18:00</span>
+                    </div>
+                </div>
+                
+                <a href="https://calendar.app.google/HCxYcpEhSKUcBXKd6" class="meeting-button" target="_blank" rel="noopener">
+                    <span class="meet-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 18h12V6H4v12zm6.6-10.2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-1.1 8.6v-1.5c0-.7.6-1.3 1.3-1.3h.5c.7 0 1.3.6 1.3 1.3v1.5H9.5z" fill-rule="evenodd" clip-rule="evenodd"/>
+                            <path d="M20 19.1v-2.3l-2-2.9V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14.1c1.1 0 1.9-.9 1.9-2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M18 12l4 4-4 4V12z"/>
+                        </svg>
+                    </span>
+                    <span data-i18n="contact.meeting.button">Agendar en Google Meet</span>
+                </a>
+                
+                <a href="mailto:contacto@neuronaglobal.com?subject=Solicitud%20de%20reunión&body=Hola%20equipo%20de%20Neurona%20Global%2C%0A%0AMe%20gustaría%20agendar%20una%20reunión%20para%20discutir%20sus%20servicios.%0A%0AMi%20disponibilidad%20es%3A%20%5BPor%20favor%20indique%20su%20disponibilidad%5D%0A%0AGracias." class="email-meeting-button" target="_blank">
+                    <span class="email-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </span>
+                    <span data-i18n="contact.meeting.email">O contáctanos por correo</span>
+                </a>
+            </div>
+
+            <!-- Tarjeta de Email -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 6L12 13L2 6" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="contact.email.title">Email</h3>
+                <p data-i18n="contact.email.description">Escríbenos para cualquier consulta sobre nuestros servicios o para solicitar un presupuesto personalizado.</p>
+                <a href="mailto:contacto@neuronaglobal.com" class="contact-link">contacto@neuronaglobal.com</a>
+            </div>
+
+            <!-- Tarjeta de WhatsApp -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.5997 2.37562 15.1116 3.04346 16.4525C3.22094 16.8088 3.28001 17.2161 3.17712 17.6006L2.58151 19.8267C2.32295 20.793 3.20701 21.677 4.17335 21.4185L6.39939 20.8229C6.78393 20.72 7.19121 20.7791 7.54753 20.9565C8.88837 21.6244 10.4003 22 12 22Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 12H16M8 8H13M8 16H11" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="chat.title">Chatea con nosotros</h3>
+                <p data-i18n="chat.description">
+                    Conéctate con nuestro equipo en WhatsApp. Responderemos tus preguntas y te ayudaremos a encontrar la solución perfecta para tu negocio.
+                </p>
+                <a href="https://wa.me/+56942983302" class="chat-button" target="_blank" rel="noopener">
+                    <span class="whatsapp-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </span>
+                    <span data-i18n="chat.button">Chatear Ahora</span>
+                </a>
+            </div>
+
+            <!-- Tarjeta de Ubicaciones -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="contact.office.title">Ubicaciones</h3>
+                <p data-i18n="contact.office.description">Servicios Globales con presencia en múltiples países</p>
+                
+                <div class="office-locations">
+                    <div class="location-item">
+                        <span class="flag-icon">🇦🇪</span>
+                        <address>
+                            <strong>Dubai</strong><br>
+                            UAE
+                        </address>
+                    </div>
+                    
+                    <div class="location-item">
+                        <span class="flag-icon">🇪🇪</span>
+                        <address>
+                            <strong>Tallin</strong><br>
+                            Estonia
+                        </address>
+                    </div>
+                    
+                    <div class="location-item">
+                        <span class="flag-icon">🇨🇱</span>
+                        <address>
+                            <strong>Valparaiso</strong><br>
+                            Chile
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <!-- Logo texto en color blanco -->
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-text">
+                        <span class="brand-name">NEURONA</span>
+                        <span class="brand-tagline">Innovation for Future</span>
+                    </div>
+                </a>
+            </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 data-i18n="footer.company">Empresa</h4>
+                        <ul>
+                            <li><a href="#nosotros" data-i18n="footer.about">Sobre nosotros</a></li>
+                            <li><a href="#clientes" data-i18n="footer.clients">Clientes</a></li>
+                            <li><a href="#" data-i18n="footer.careers">Carreras</a></li>
+                            <li><a href="#" data-i18n="footer.blog">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 data-i18n="footer.services">Servicios</h4>
+                        <ul>
+                            <li><a href="#servicios" data-i18n="footer.development">Desarrollo</a></li>
+                            <li><a href="#servicios" data-i18n="footer.ai">IA & ML</a></li>
+                            <li><a href="#servicios" data-i18n="footer.blockchain">Blockchain</a></li>
+                            <li><a href="#servicios" data-i18n="footer.metaverse">Metaverso</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 data-i18n="footer.legal">Legal</h4>
+                        <ul>
+                            <li><a href="#" data-i18n="footer.privacy">Privacidad</a></li>
+                            <li><a href="#" data-i18n="footer.terms">Términos</a></li>
+                            <li><a href="#" data-i18n="footer.cookies">Cookies</a></li>
+                            <li><a href="#" data-i18n="footer.compliance">Cumplimiento</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="#" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 2H15C13.6739 2 12.4021 2.52678 11.4645 3.46447C10.5268 4.40215 10 5.67392 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73478 14.1054 6.48043 14.2929 6.29289C14.4804 6.10536 14.7348 6 15 6H18V2Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M23 3.00005C22.0424 3.67552 20.9821 4.19216 19.86 4.53005C19.2577 3.83756 18.4573 3.34674 17.567 3.12397C16.6767 2.90121 15.7395 2.95724 14.8821 3.2845C14.0247 3.61176 13.2884 4.19445 12.773 4.95376C12.2575 5.71308 11.9877 6.61238 12 7.53005V8.53005C10.2426 8.57561 8.50127 8.18586 6.93101 7.39549C5.36074 6.60513 4.01032 5.43868 3 4.00005C3 4.00005 -1 13 8 17C5.94053 18.398 3.48716 19.099 1 19C10 24 21 19 21 7.50005C20.9991 7.2215 20.9723 6.94364 20.92 6.67005C21.9406 5.66354 22.6608 4.39276 23 3.00005Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 8C17.5913 8 19.1174 8.63214 20.2426 9.75736C21.3679 10.8826 22 12.4087 22 14V21H18V14C18 13.4696 17.7893 12.9609 17.4142 12.5858C17.0391 12.2107 16.5304 12 16 12C15.4696 12 14.9609 12.2107 14.5858 12.5858C14.2107 12.9609 14 13.4696 14 14V21H10V14C10 12.4087 10.6321 10.8826 11.7574 9.75736C12.8826 8.63214 14.4087 8 16 8Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 9H2V21H6V9Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 6C5.10457 6 6 5.10457 6 4C6 2.89543 5.10457 2 4 2C2.89543 2 2 2.89543 2 4C2 5.10457 2.89543 6 4 6Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 2H8C4.68629 2 2 4.68629 2 8V16C2 19.3137 4.68629 22 8 22H16C19.3137 22 22 19.3137 22 16V8C22 4.68629 19.3137 2 16 2Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17.5 6.5H17.51" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <p class="copyright" data-i18n="footer.copyright">© 2025 Neurona. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Toggle Button -->
+    <div class="chatbot-toggle" id="chatbot-toggle">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.5997 2.37562 15.1116 3.04346 16.4525C3.22094 16.8088 3.28001 17.2161 3.17712 17.6006L2.58151 19.8267C2.32295 20.793 3.20701 21.677 4.17335 21.4185L6.39939 20.8229C6.78393 20.72 7.19121 20.7791 7.54753 20.9565C8.88837 21.6244 10.4003 22 12 22Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 12H16M8 8H13M8 16H11" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container" id="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M6 12H18M6 12C6 9 7.5 6 12 6C16.5 6 18 9 18 12M6 12C6 15 7.5 18 12 18C16.5 18 18 15 18 12" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="chatbot.title">Asistente Neurona</span>
+            </div>
+            <button class="chatbot-close" id="close-chat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatbot-messages">
+            <div class="message bot">
+                <div class="message-avatar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 12H18M6 12C6 9 7.5 6 12 6C16.5 6 18 9 18 12M6 12C6 15 7.5 18 12 18C16.5 18 18 15 18 12" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="message-content">
+                    <p data-i18n="chatbot.greeting">👋 Hola, soy el asistente virtual de Neurona. ¿En qué puedo ayudarte hoy?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-options" id="chatbot-options">
+            <button class="option-btn" data-option="servicios" data-i18n="chatbot.options.services">Servicios</button>
+            <button class="option-btn" data-option="cotizacion" data-i18n="chatbot.options.quote">Cotización</button>
+            <button class="option-btn" data-option="reunion" data-i18n="chatbot.options.meeting">Agendar reunión</button>
+            <button class="option-btn" data-option="contacto" data-i18n="chatbot.options.contact">Contactar</button>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="user-input" placeholder="Escribe tu mensaje..." data-i18n-placeholder="chatbot.inputPlaceholder">
+            <button id="send-message">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="#4CB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Script para manejar el efecto de scroll en el header
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('main-header');
+            
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+            
+            // Inicializar el estado del header al cargar
+            handleScroll();
+            
+            // Añadir el listener para el scroll
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
